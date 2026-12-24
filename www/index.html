@@ -22,7 +22,17 @@
 @font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
-@font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+@font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}.seg.four{display:grid;grid-template-columns:1fr 1fr}
+.chcard{padding:12px}.chtiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-height:46vh;overflow:auto;padding:4px}
+.chtiles.words{gap:6px 10px}
+.cht{background:#fff;border-radius:18px;min-width:78px;min-height:78px;padding:6px 10px;box-shadow:0 4px 0 #e4ddf7,var(--sh);display:flex;align-items:center;justify-content:center;transition:all .25s;animation:pop .35s}
+.words .cht{min-width:0;min-height:0;padding:4px 10px;border-radius:12px}
+.cht .pic{width:64px;height:64px}.cht .emo{font-size:44px}.cht .dig{font-size:46px;line-height:1}.cht .let{font-size:54px}.cht .dot{width:50px;height:50px}.cht .shp{width:56px;height:56px}
+.chtx{font-family:'Frank Ruhl Libre',serif;font-size:38px;font-weight:700;color:var(--txt);line-height:1.2}.chtx.sm{font-size:28px}.chtx.w{font-size:30px}
+.cht.cur{background:#fff6c9;box-shadow:0 4px 0 #ffd84d,0 0 0 4px #ffd84d;transform:scale(1.08)}
+.cht.ok{background:#d4f5e4;box-shadow:0 4px 0 #9fe0bd}.cht.bad{background:#ffe1e1;box-shadow:0 4px 0 #ffb3b3}
+.chmsg{text-align:center;font-size:22px;font-weight:800;min-height:32px;margin:6px 0}.chmsg small{font-size:15px;font-weight:600;color:var(--mut)}
+</style>
 <style>
 :root{--pri:#6c4cf1;--pri2:#9b7bff;--ok:#1fb26b;--bad:#ff5d6c;--warn:#ffa41b;--txt:#2d2350;--mut:#8a84a3;--sh:0 6px 22px rgba(80,50,160,.13);--r:22px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -378,7 +388,7 @@ function render(){stopRec();const a=$('app');
   else if(P&&P.learn){if(P.mode==='listen')setTimeout(()=>{if(view==='practice'&&P&&P.learn)playItem(P.learnItems[P.li].name);},400);else{const key=sayKey();const o=P.learnItems[P.li];setTimeout(()=>{if(view==='practice'&&P&&P.learn&&sayKey()===key)playItem(learnQ(),true).then(()=>autoSay(o,true,150));},450);}}
   else if(P&&cur().type==='tap'){const key=sayKey();setTimeout(()=>{if(view==='practice'&&P&&!P.done&&!P.listening&&sayKey()===key){if(P.mode==='listen')playItem(cur().q,true).then(()=>{if(sayKey()===key)tmStart();});else askAndListen();}},450);}
   else if(P&&P.mode!=='listen'&&!isParentMode(cur())&&S.settings.autoListen){const key=sayKey();setTimeout(()=>{if(view==='practice'&&P&&!P.done&&!P.listening&&sayKey()===key)micTap();},900);}
-  else if(P&&P.mode==='listen'){const key=sayKey();setTimeout(()=>{if(view==='practice'&&P&&!P.listening&&sayKey()===key)playItem(cur().text).then(()=>{if(S.settings.autoListen&&!isParentMode(cur())&&view==='practice'&&P&&!P.done&&!P.listening&&sayKey()===key)setTimeout(()=>micTap(),300);});},450);}}else if(view==='wheel'){a.innerHTML=wheelHTML();drawWheel(0);}else if(view==='settings')a.innerHTML=settingsHTML();else if(view==='report')a.innerHTML=reportHTML();
+  else if(P&&P.mode==='listen'){const key=sayKey();setTimeout(()=>{if(view==='practice'&&P&&!P.listening&&sayKey()===key)playItem(cur().text).then(()=>{if(S.settings.autoListen&&!isParentMode(cur())&&view==='practice'&&P&&!P.done&&!P.listening&&sayKey()===key)setTimeout(()=>micTap(),300);});},450);}}else if(view==='chain'){a.innerHTML=chainHTML();chDraw();if(CH&&CH.msg)chMsg(CH.msg);}else if(view==='wheel'){a.innerHTML=wheelHTML();drawWheel(0);}else if(view==='settings')a.innerHTML=settingsHTML();else if(view==='report')a.innerHTML=reportHTML();
  window.scrollTo(0,0);}
 function go(v){view=v;render();}
 function homeHTML(){const sr=!!SRC;
@@ -397,9 +407,10 @@ function kidHTML(){const k=kidById(curKid);if(!k)return homeHTML();const gr=goal
  <div class="hero">${avatar(k,'lg')}<h2>שלום ${esc(k.name)}! 👋</h2><div class="mut">${rnd([G('מוכן לקרוא היום?','מוכנה לקרוא היום?'),G('בוא נשבור שיא!','בואי נשבור שיא!'),'כל מילה מקרבת אותך לפרס 🎁'])}</div></div>
  <div class="card"><div class="row"><b>🎯 היעד שלי</b><span class="sp"></span><span class="mut">${goalLabel(k)}</span></div><div class="bar"><i style="width:${goalPct(k)}%"></i></div>
  ${gr?`<button class="btn warn full pop" style="margin-top:10px" onclick="go('wheel')">${G('🎡 הגעת ליעד! סובב את גלגל המזל','🎡 הגעת ליעד! סובבי את גלגל המזל')}</button>`:`<div class="mut">כשמגיעים ליעד – מסובבים את גלגל המזל 🎡</div>`}</div>
- <div class="seg" style="margin-bottom:12px"><button class="${k.mode!=='listen'?'on':''}" onclick="setMode('read')">📖 אני קורא לבד</button><button class="${k.mode==='listen'?'on':''}" onclick="setMode('listen')">👂 שומע וחוזר</button><button class="${k.mode==='game'?'on':''}" onclick="setMode('game')">🧩 שינון וחשיבה</button></div>
+ <div class="seg four" style="margin-bottom:12px"><button class="${!['listen','game','chain'].includes(k.mode)?'on':''}" onclick="setMode('read')">📖 אני קורא לבד</button><button class="${k.mode==='listen'?'on':''}" onclick="setMode('listen')">👂 שומע וחוזר</button><button class="${k.mode==='game'?'on':''}" onclick="setMode('game')">🧩 שינון וחשיבה</button><button class="${k.mode==='chain'?'on':''}" onclick="setMode('chain')">🔁 קרא, קלוט והוסף</button></div>
+ ${k.mode==='chain'?`<div class="seg" style="margin:-4px 0 12px">${[[1,'🙂 קל'],[2,'😎 בינוני'],[3,'🔥 קשה']].map(o=>`<button class="${(k.chainLvl||2)===o[0]?'on':''}" onclick="kidById(curKid).chainLvl=${o[0]};save();render()">${o[1]}</button>`).join('')}</div>`:''}
  ${k.mode==='game'?`<div class="seg" style="margin:-4px 0 12px">${[[1,'🙂 קל'],[2,'😎 בינוני'],[3,'🔥 קשה']].map(o=>`<button class="${(k.gameLvl||1)===o[0]?'on':''}" onclick="kidById(curKid).gameLvl=${o[0]};save();render()">${o[1]}</button>`).join('')}</div>`:''}
- <div class="hint" style="margin:-6px 0 12px;text-align:center">${k.mode==='listen'?'👂 האפליקציה אומרת – והילד מוצא או חוזר אחריה':k.mode==='game'?'🧩 האפליקציה שואלת "איפה...?" – והילד מחפש ומקיש. ככל שהרמה קשה יותר, יש יותר אפשרויות דומות':'📖 הילד אומר בעצמו – והמערכת מקשיבה ובודקת'}</div>
+ <div class="hint" style="margin:-6px 0 12px;text-align:center">${k.mode==='chain'?`🔁 האפליקציה מקריאה ${(k.chainLvl||2)+1} בכל פעם – הילד חוזר, ומדי פעם מנסה לבד את כל מה שנלמד עד עכשיו`:k.mode==='listen'?'👂 האפליקציה אומרת – והילד מוצא או חוזר אחריה':k.mode==='game'?'🧩 האפליקציה שואלת "איפה...?" – והילד מחפש ומקיש. ככל שהרמה קשה יותר, יש יותר אפשרויות דומות':'📖 הילד אומר בעצמו – והמערכת מקשיבה ובודקת'}</div>
  <div class="row" style="gap:6px;margin:-4px 0 12px;flex-wrap:wrap;justify-content:center"><b style="font-size:14px">⏱️ טיימר:</b>${[0,3,5,10,15].map(t=>`<button class="tab ${(+k.timer||0)===t?'on':''}" style="padding:7px 11px" onclick="setTimer(${t})">${t?t+' שנ׳':'בלי'}</button>`).join('')}<button class="tab ${k.timer&&![3,5,10,15].includes(+k.timer)?'on':''}" style="padding:7px 11px" onclick="askTimer()">${k.timer&&![3,5,10,15].includes(+k.timer)?k.timer+' שנ׳':'אחר…'}</button></div>
  <button class="btn ok full" style="font-size:20px;padding:18px" onclick="startLevel(${Math.min(k.level,LEVELS.length-1)})">▶️ התחל לקרוא</button>
  ${S.books.length?`<button class="btn ghost full" style="margin-top:14px" onclick="chooseBook()">📚 לקרוא מהספרים שלי</button>`:''}`;
@@ -423,7 +434,7 @@ function unlockLvl(i){const L=LEVELS[i];modal(`<h3 style="margin-top:0">🔒 ש�
 function ulGo(i,move){if($('ulPin').value!==S.pin){$('ulPin').classList.add('shake');toast('קוד שגוי');return;}closeModal();if(move){const k=kidById(curKid);k.level=i;k.streak=0;save();}startLevel(i);}
 function lengthN(n){return Math.max(1,Math.round(n*S.settings.length));}
 const nameOf=x=>typeof x==='string'?x:x.name;
-function startLevel(i){const k=kidById(curKid);const L=LEVELS[i];if(!L)return;if(k.mode==='game'&&!P_forceRead)return startGame(i);const names=L.items.map(nameOf);
+function startLevel(i){const k=kidById(curKid);const L=LEVELS[i];if(!L)return;if(k.mode==='game'&&!P_forceRead)return startGame(i);if(k.mode==='chain'&&!P_forceRead)return startChain(i);const names=L.items.map(nameOf);
  const pre=L.id+'|';const mist=Object.keys(k.mist||{}).filter(x=>x.startsWith(pre)).map(x=>x.slice(pre.length)).filter(t=>names.includes(t));
  const n=Math.min(lengthN(L.n),names.length);const pick=shuffle(mist).slice(0,Math.ceil(n/2));
  shuffle(names).forEach(t=>{if(pick.length<n&&!pick.includes(t))pick.push(t);});
@@ -601,6 +612,143 @@ function practiceHTML(){if(cur().type==='game')return gameHTML();if(P.learn)retu
  <button class="side" onclick="skipItem()">⏭<small>דלג</small></button></div>
  ${pm?`<div class="parentrow" id="pbtns"><button class="btn ok" onclick="parentJudge(true)">✅ קרא נכון</button><button class="btn warn" onclick="parentJudge(false)">🔁 עוד פעם</button></div>`:`<div style="text-align:center"><button class="linkbtn" onclick="parentJudge(true)">👨 אישור הורה (אם המערכת לא שמעה טוב)</button></div>`}
  <div class="fb" id="fb"></div>`;}
+/* ================= 🔁 קרא, קלוט והוסף (שרשרת) =================
+   האפליקציה מציגה ומקריאה קבוצה קטנה (למשל 1, 2, 3), הילד חוזר אחריה, וממשיכים לקבוצה הבאה.
+   מהקבוצה השנייה ואילך היא שואלת: "רוצה לנסות לבד מ־1 עד 6?" – כן = הילד אומר הכול לבד ומקבל בונוס, לא/שתיקה = ממשיכים. */
+let CH=null;
+const CH_BLOCK=12;
+const CH_YES=['כנ','בטח','רוצה','אוכי','אוכיי','יאלה','יאללה','בסדר','כמובנ','בתח'];
+function chainSize(k){return 1+(k.chainLvl||2);}
+function chUnit(name,show,extra){const u=Object.assign({name,show},extra||{});
+ const fs=new Set();[sayName(name),plain(name)].forEach(f=>{const s=skw(f)||phon(norm(f).replace(/\s/g,''));if(s)fs.add(s);});u.forms=[...fs];
+ try{u.wf=wordForms(name)||null;}catch(e){u.wf=null;}return u;}
+function chainUnits(L){const pre=L.id+'|';
+ if(L.type==='tap'){return L.items.map(x=>{const m=String(x.show).match(/class="let">([^<]+)</);return chUnit(x.name,x.show,{num:x.num||x.cnt||0,ch:m?norm(m[1]):'',key:pre+x.name});});}
+ if(L.type==='syll'||L.type==='word'){return shuffle(L.items.slice()).slice(0,L.type==='syll'?9:12).map(t=>chUnit(t,`<span class="chtx">${esc(t)}</span>`,{key:pre+t}));}
+ if(L.type==='phrase'){return shuffle(L.items.slice()).slice(0,6).map(t=>chUnit(t,`<span class="chtx sm">${esc(t)}</span>`,{key:pre+t,multi:true}));}
+ let text=rnd(L.items);
+ if(L.type==='story'){const ss=text.match(/[^.!?]+[.!?]*/g)||[text];let out=[];for(const s of ss){if(out.join(' ').split(/\s+/).length>=28)break;out.push(s.trim());}text=out.join(' ');}
+ return text.split(/\s+/).filter(w=>norm(w)).map(w=>chUnit(w,`<span class="chtx w">${esc(w)}</span>`,{key:null,word:true}));}
+function startChain(i){const k=kidById(curKid);const L=LEVELS[i];if(!L)return;stopRec();stopSpeak();P=null;
+ const units=chainUnits(L);let size=chainSize(k);if(L.type==='phrase')size=Math.max(2,size-1);
+ CH={lvl:i,L,units,size,tok:1,vis:0,blk:0,cur:-1,st:units.map(()=>''),best:units.map(()=>false),earned:0,solo:0,soloOk:0,start:Date.now(),phase:'',msg:'',rec:null,btn:null};
+ go('chain');chainRun();}
+const chKid=()=>kidById(curKid);
+function chainHTML(){if(!CH)return kidHTML();const k=chKid();const L=CH.L;
+ return `<div class="top"><button class="ibtn" onclick="chainQuit()">✖ יציאה</button><div class="pts" id="chPts">⭐ ${k.points||0}</div></div>
+ <div class="mut" style="text-align:center;margin-bottom:8px">שלב ${CH.lvl+1} · ${esc(L.title)} · <b style="color:var(--pri)">🔁 קרא, קלוט והוסף</b></div>
+ <div class="bar" style="margin-bottom:12px"><i id="chBar" style="width:0%"></i></div>
+ <div id="chMain"><div class="card chcard"><div class="chtiles ${CH.units[0]&&CH.units[0].word?'words':''}" id="chTiles"></div></div>
+ <div class="chmsg" id="chMsg"></div>
+ <div class="micwrap"><span style="width:60px"></span><button class="mic" id="mic" onclick="if(CH&&CH.rec)CH.rec.stop()">🎤</button><span style="width:60px"></span></div>
+ <div class="heard" id="heard"></div><div class="parentrow" id="chBtns"></div></div>`;}
+function chDraw(){if(!CH||view!=='chain')return;const box=$('chTiles');if(!box)return;
+ let h='';for(let i=CH.blk;i<CH.vis;i++){const u=CH.units[i];h+=`<div class="cht ${CH.st[i]}${i===CH.cur?' cur':''}">${u.show}</div>`;}
+ box.innerHTML=h;const b=$('chBar');if(b)b.style.width=Math.round(100*CH.vis/CH.units.length)+'%';const p=$('chPts');if(p)p.textContent='⭐ '+(chKid().points||0);
+ const c=box.querySelector('.cur');if(c&&c.scrollIntoView)c.scrollIntoView({block:'nearest',behavior:'smooth'});}
+function chMsg(t){CH.msg=t;const m=$('chMsg');if(m)m.innerHTML=t;}
+function chHeard(t){const h=$('heard');if(h)h.textContent=t||'';}
+function chMic(on,ready){const m=$('mic');if(!m)return;m.classList.toggle('on',on);m.classList.toggle('wait',on&&!ready);m.classList.toggle('go',on&&!!ready);m.textContent=on?(ready?'🎤':'⏳'):'🎤';if(!on){m.style.transform='';m.style.filter='';}}
+function chBtns(list){const b=$('chBtns');if(!b)return;b.innerHTML=(list||[]).map((x,i)=>`<button class="btn ${x[2]||'ghost'}" onclick="chPress(${i})">${x[0]}</button>`).join('');CH.btnVals=(list||[]).map(x=>x[1]);}
+function chPress(i){if(!CH||!CH.btn)return;const v=CH.btnVals[i];const f=CH.btn;CH.btn=null;if(CH.rec)CH.rec.abort();f(v);}
+const chSleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* --- הקשבה רציפה לכמה פריטים ברצף; עוצרת לבד כשכל הפריטים נשמעו --- */
+function chainListen(o){return new Promise(res=>{
+ if(!CAN_LISTEN()||CH.noMic){res(null);return;}
+ const t0=Date.now(),win=o.sec*1000;let segs=[],inter=[],stopped=false,dead=false,rec=null,ready=false;
+ const all=()=>segs.concat(inter.length?[inter]:[]);
+ const fin=()=>{if(dead)return;dead=true;clearTimeout(tm);clearInterval(tick);if(CH&&CH.rec===ctl)CH.rec=null;chMic(false);res({segs:all()});};
+ const ctl={stop(){stopped=true;try{rec&&rec.stop();}catch(e){}setTimeout(fin,2500);},abort(){stopped=true;try{rec&&rec.abort();}catch(e){}fin();}};
+ CH.rec=ctl;const tm=setTimeout(()=>ctl.stop(),win);
+ const tick=setInterval(()=>{if(!ready||all().length)return;chHeard(G('🎧 מקשיב... תגיד בקול (','🎧 מקשיב... תגידי בקול (')+Math.max(0,Math.ceil((win-(Date.now()-t0))/1000))+')');},300);
+ const run=()=>{if(dead)return;const r=new SRC();rec=r;r.lang='he-IL';r.interimResults=true;r.maxAlternatives=5;r.continuous=!o.short;r.short=!!o.short;r.hints=o.hints||[];
+  const base=segs.length;ready=false;chMic(true,false);chHeard('⏳ רגע...');
+  r.onready=r.onaudiostart=()=>{if(dead||rec!==r)return;ready=true;chMic(true,true);};
+  r.onresult=e=>{if(dead||rec!==r)return;const loc=[];inter=[];for(let i=0;i<e.results.length;i++){const a=Array.from(e.results[i]).map(x=>x.transcript);if(e.results[i].isFinal)loc.push(a);else inter=inter.concat(a);}
+   segs=segs.slice(0,base).concat(loc);const A=all();chHeard('🎧 '+A.map(s=>s[0]).join(' '));if(o.onAlts&&o.onAlts(A)&&!stopped)ctl.stop();};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){CH.noMic=true;stopped=true;toast('🎤 צריך לאשר גישה למיקרופון');}};
+  r.onend=()=>{if(dead||rec!==r)return;if(inter.length){segs.push(inter);inter=[];}if(!stopped&&Date.now()-t0<win-600){run();return;}fin();};
+  try{r.start();}catch(e){fin();}};
+ run();});}
+/* --- בדיקה: איזה מהפריטים נאמרו --- */
+function chSets(segs){return(segs||[]).map(seg=>{const s=new Set();seg.forEach(a=>{const str=String(a);
+  (str.match(/\d+/g)||[]).forEach(m=>{s.add('#'+(+m));if(m.length>1)m.split('').forEach(d=>s.add('#'+(+d)));});
+  const n=norm(str);n.split(' ').filter(Boolean).forEach(w=>{s.add(w);if(w.length>2)s.add(w.replace(/^[והשב]/,''));});s.add('*'+n.replace(/\s/g,''));});return s;});}
+function chMatch(u,set){if(u.num&&set.has('#'+u.num))return true;if(u.ch&&set.has(u.ch))return true;
+ for(const w of set){if(w[0]==='#')continue;const whole=w[0]==='*';const raw=whole?w.slice(1):w;if(!raw)continue;
+  if(u.wf&&!whole&&u.wf.has(phon(raw)))return true;
+  const cs=skw(raw)||phon(raw);for(const fs of u.forms){if(cs===fs)return true;
+   if(whole){if(fs.length>=3&&cs.includes(fs))return true;continue;}
+   if(fs.length>=3&&cs.length>=2&&lev(cs,fs)/Math.max(cs.length,fs.length)<=(fs.length>=5?.4:.34))return true;}
+  if(u.word&&!whole&&weq(raw,norm(u.name)))return true;}
+ return false;}
+function chScore(units,segs){const sets=chSets(segs);return units.map(u=>sets.some(s=>chMatch(u,s)));}
+function chYesNo(segs){const sets=chSets(segs);let yes=false,no=false;sets.forEach(s=>s.forEach(w=>{if(w==='לא'||w==='די')no=true;const p=phon(w);if(CH_YES.includes(p)||CH_YES.includes(w))yes=true;}));return no?'no':yes?'yes':'';}
+/* --- שלב אחד: מקשיבים לטווח פריטים, צובעים ירוק בזמן אמת --- */
+async function chHear(from,to,sec,tok){const units=CH.units.slice(from,to);const got=units.map(()=>false);
+ const paint=()=>{for(let i=from;i<to;i++)if(got[i-from])CH.st[i]='ok';chDraw();};
+ const btnP=new Promise(r=>{CH.btn=r;});
+ chBtns([[G('✅ אמר נכון','✅ אמרה נכון'),'ok','ok'],['⏭ הלאה','skip']]);
+ const lp=chainListen({sec,hints:units.map(u=>sayName(u.name)).slice(0,40),onAlts:A=>{const sc=chScore(units,A);sc.forEach((v,i)=>{if(v)got[i]=true;});paint();return got.every(Boolean);}});
+ let r=await Promise.race([lp.then(x=>({l:x})),btnP.then(v=>({b:v}))]);if(CH)CH.btn=null;
+ if(r.l===null){chHeard(G('👨 ההורה מאשר: אמר נכון?','👨 ההורה מאשר: אמרה נכון?'));const v=await new Promise(res=>{CH.btn=res;chBtns([[G('✅ אמר נכון','✅ אמרה נכון'),'ok','ok'],['⏭ הלאה','skip']]);});r={b:v};}
+ chBtns([]);if(!CH||CH.tok!==tok)throw 'x';
+ if(r.b==='ok')got.fill(true);else if(r.l){const sc=chScore(units,r.l.segs);sc.forEach((v,i)=>{if(v)got[i]=true;});}
+ for(let i=from;i<to;i++)CH.st[i]=got[i-from]?'ok':(r.b==='skip'?'':'bad');chDraw();return got;}
+async function chainRun(){if(!CH)return;const tok=CH.tok;const k=chKid();const L=CH.L;const ok=()=>CH&&CH.tok===tok&&view==='chain';
+ const say=async(t,cheer)=>{if(!ok())throw 'x';await playItem(t,cheer);if(!ok())throw 'x';};
+ const verb=L.w===1?G('לְהַגִּיד','לְהַגִּיד'):'לִקְרוֹא';
+ try{await chSleep(500);
+  chMsg(`👋 ${esc(k.name)}, ${G('הקשב וחזור אחריי','הקשיבי וחזרי אחריי')}!`);await say(`${k.name}, ${G('תַּקְשִׁיב וְתַחֲזֹר אַחֲרַי','תַּקְשִׁיבִי וְתַחְזְרִי אַחֲרַי')}!`,true);
+  for(let s=0;s<CH.units.length;s+=CH.size){const e=Math.min(CH.units.length,s+CH.size);
+   if(s-CH.blk>=CH_BLOCK)CH.blk=s;
+   /* 1. מציגים ומקריאים */
+   chMsg('👀 '+G('תסתכל ותקשיב','תסתכלי ותקשיבי'));chHeard('');
+   for(let i=s;i<e;i++){CH.vis=i+1;CH.cur=i;CH.st[i]='';chDraw();await say(CH.units[i].name);await chSleep(L.type==='tap'?350:200);}
+   CH.cur=-1;chDraw();
+   /* 2. הילד חוזר – עד 2 ניסיונות */
+   let got=null;for(let a=0;a<2;a++){
+    for(let i=s;i<e;i++)if(!got||!got[i-s])CH.st[i]='';chDraw();
+    chMsg('🎤 '+G('עכשיו תורך! תגיד אחריי','עכשיו תורך! תגידי אחריי'));await say(a?G('עוֹד פַּעַם, תַּגִּיד','עוֹד פַּעַם, תַּגִּידִי'):G('עַכְשָׁו תּוֹרְךָ!','עַכְשָׁו תּוֹרֵךְ!'),true);
+    const g=await chHear(s,e,Math.max(6,(e-s)*2.2+3),tok);got=got?got.map((v,i)=>v||g[i]):g;
+    if(got.every(Boolean)||a===1)break;
+    SND.fail();const miss=CH.units.slice(s,e).filter((u,i)=>!got[i]);chMsg('💪 '+esc(fill(rnd(kidEnc(k)),k)));await cheerSay([fill(rnd(kidEnc(k)),k)]);
+    for(const u of miss){const i=CH.units.indexOf(u);CH.cur=i;chDraw();await say(u.name);await chSleep(200);}CH.cur=-1;}
+   let pts=0;got.forEach((v,i)=>{const u=CH.units[s+i];if(v){CH.best[s+i]=true;pts+=L.pts;}if(u.key)track(k,u.key,v?'ok':'bad');});
+   if(pts){k.points=(k.points||0)+pts;k.goalPts=(k.goalPts||0)+pts;CH.earned+=pts;save();plusPts(pts);}
+   if(got.every(Boolean)){SND.ok();confetti(40);const ph=fill(rnd(kidPraise(k)),k);chMsg('🎉 '+esc(ph));await cheerSay([ph]);}
+   /* 3. אתגר: לנסות לבד מההתחלה */
+   if(e-CH.blk>CH.size){
+    const A=CH.units[CH.blk],B=CH.units[e-1];const rangeShow=L.type==='tap'?`מ${plain(A.name)} עד ${plain(B.name)}`:(CH.units[0].word?(CH.blk?'את כל החלק הזה':(L.type==='story'?'את כל הסיפור מההתחלה':'את כל המשפט מההתחלה')):'את כל מה שלמדנו');
+    const rangeSay=L.type==='tap'?`מֵ${sayName(A.name)} עַד ${sayName(B.name)}`:(CH.units[0].word?(CH.blk?'אֶת כָּל הַחֵלֶק הַזֶּה':(L.type==='story'?'אֶת כָּל הַסִּפּוּר מֵהַהַתְחָלָה':'אֶת כָּל הַמִּשְׁפָּט מֵהַהַתְחָלָה')):'אֶת כָּל מָה שֶׁלָּמַדְנוּ');
+    for(let i=CH.blk;i<e;i++)CH.st[i]='';CH.cur=-1;chDraw();
+    chMsg(`🤔 ${esc(k.name)}, רוצה לנסות ${L.w===1?'להגיד':'לקרוא'} לבד ${esc(rangeShow)}?`);
+    await say(`${k.name}, ${G('רוֹצֶה','רוֹצָה')} לְנַסּוֹת ${verb} לְבַד ${rangeSay}?`,true);
+    const bp=new Promise(r=>{CH.btn=r;});chBtns([['✋ כן!','yes','ok'],['⏭ לא, הלאה','no']]);
+    let first=null;const lp=chainListen({sec:6,short:true,hints:['כן','לא','רוצה'].concat([sayName(A.name)]),onAlts:Aa=>{const y=chYesNo(Aa);if(y)return true;if(chScore([A],Aa)[0]){first=true;return true;}return false;}});
+    const r=await Promise.race([lp.then(x=>({l:x})),bp.then(v=>({b:v}))]);if(CH)CH.btn=null;chBtns([]);if(!ok())throw 'x';
+    let ans=r.b||(r.l?(first?'yes':chYesNo(r.l.segs)):'')||'no';
+    if(ans==='yes'){CH.solo++;chMsg('🚀 '+G('יופי! תתחיל','יופי! תתחילי'));await say(G('יוֹפִי! תַּתְחִיל','יוֹפִי! תַּתְחִילִי'),true);
+     const g=await chHear(CH.blk,e,Math.max(8,(e-CH.blk)*1.8+4),tok);const n=g.filter(Boolean).length,acc=n/g.length;
+     if(acc>=.8){CH.soloOk++;const bon=n*L.pts*2;k.points=(k.points||0)+bon;k.goalPts=(k.goalPts||0)+bon;CH.earned+=bon;save();plusPts(bon);SND.big();confetti(120,['⭐','🏆','🎉']);
+      const ph=fill(rnd(kidPraise(k)),k);chMsg(`🏆 ${esc(ph)} <small>(+${bon} בונוס)</small>`);await cheerSay([ph]);}
+     else{SND.fail();const en=fill(rnd(kidEnc(k)),k);chMsg('💪 '+esc(en)+' – '+G('ממשיכים!','ממשיכים!'));await cheerSay([en]);}}
+    else{chMsg('👍 בסדר, ממשיכים!');await say('בְּסֵדֶר, מַמְשִׁיכִים!',true);}
+    for(let i=CH.blk;i<e;i++)CH.st[i]=CH.best[i]?'ok':'bad';chDraw();}
+   await chSleep(400);}
+  chainEnd();}
+ catch(err){if(err!=='x')console.error(err);}}
+function chainEnd(){if(!CH)return;const k=chKid();const sec=Math.round((Date.now()-CH.start)/1000);k.goalSec=(k.goalSec||0)+sec;k.totalSec=(k.totalSec||0)+sec;
+ const n=CH.best.filter(Boolean).length,acc=Math.round(100*n/Math.max(1,CH.units.length));
+ k.history=(k.history||[]).slice(-60);k.history.push({d:Date.now(),lvl:CH.lvl,lid:CH.L.id,acc,pts:CH.earned,sec,mode:'chain'});save();
+ const emoji=acc>=90?'🏆':acc>=70?'🌟':'👍';SND.big();confetti(acc>=70?150:60);
+ const m=$('chMain');if(m)m.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:70px">${emoji}</div><h2 style="margin:6px 0">${G('סיימת!','סיימת!')} ${esc(k.name)}</h2>
+ <div style="font-size:20px;margin:8px 0">✅ ${n} מתוך ${CH.units.length} (${acc}%)</div><div style="font-size:20px">⭐ +${CH.earned} נקודות</div>
+ ${CH.solo?`<div style="font-size:18px;margin-top:8px">🏅 ${G('ניסית','ניסית')} לבד ${CH.solo} ${CH.solo===1?'פעם':'פעמים'}${CH.soloOk?` – ${CH.soloOk} בהצלחה!`:''}</div>`:''}</div>
+ <div class="row"><button class="btn ok sp" onclick="startChain(${CH.lvl})">🔁 עוד פעם</button><button class="btn ghost sp" onclick="chainQuit()">➜ חזרה</button></div>`;
+ const ph=fill(rnd(kidPraise(k)),k);cheerSay([ph]);CH.tok++;CH.done=true;}
+function chainQuit(){if(CH){CH.tok++;if(CH.rec)CH.rec.abort();if(!CH.done&&CH.earned){const k=chKid();const sec=Math.round((Date.now()-CH.start)/1000);k.goalSec=(k.goalSec||0)+sec;k.totalSec=(k.totalSec||0)+sec;save();}}CH=null;stopSpeak();go('kid');}
+
 function quitSession(){tmStop();mkHide();stopRec();if(P&&P.idx>0&&!P.done){if(!confirm('לצאת מהאימון? הנקודות שנצברו יישמרו.'))return;finishSession(true);return;}go('kid');}
 
 /* --- זיהוי דיבור --- */
