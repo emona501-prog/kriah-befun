@@ -31,6 +31,8 @@
 .chtx{font-family:'Frank Ruhl Libre',serif;font-size:38px;font-weight:700;color:var(--txt);line-height:1.2}.chtx.sm{font-size:28px}.chtx.w{font-size:30px}
 .cht.cur{background:#fff6c9;box-shadow:0 4px 0 #ffd84d,0 0 0 4px #ffd84d;transform:scale(1.08)}
 .cht.ok{background:#d4f5e4;box-shadow:0 4px 0 #9fe0bd}.cht.bad{background:#ffe1e1;box-shadow:0 4px 0 #ffb3b3}
+.tile .dig.d3,.lvis .dig.d3{font-size:52px}.lvis .dig.d3{font-size:96px}
+.gtile{font-size:inherit}
 .chmsg{text-align:center;font-size:22px;font-weight:800;min-height:32px;margin:6px 0}.chmsg small{font-size:15px;font-weight:600;color:var(--mut)}
 </style>
 <style>
@@ -232,6 +234,20 @@ const EARLY=[
 ];
 EARLY.find(l=>l.id==='t2').items.forEach((x,i)=>{if(PICS['sh'+(i+1)])x.show=PE('sh'+(i+1));});
 LEVELS.unshift(...EARLY);
+/* --- מספרים עד 20 / 30 / 100 ואלף־בית שלם (נוספו בגרסה 1.5) --- */
+const OLD_IDS=LEVELS.map(l=>l.id);
+const NUMF=['','אַחַת','שְׁתַּיִם','שָׁלוֹשׁ','אַרְבַּע','חָמֵשׁ','שֵׁשׁ','שֶׁבַע','שְׁמוֹנֶה','תֵּשַׁע'];
+const TEEN=['עֶשֶׂר','אַחַת עֶשְׂרֵה','שְׁתֵּים עֶשְׂרֵה','שְׁלוֹשׁ עֶשְׂרֵה','אַרְבַּע עֶשְׂרֵה','חֲמֵשׁ עֶשְׂרֵה','שֵׁשׁ עֶשְׂרֵה','שְׁבַע עֶשְׂרֵה','שְׁמוֹנֶה עֶשְׂרֵה','תְּשַׁע עֶשְׂרֵה'];
+const TENS=['','','עֶשְׂרִים','שְׁלוֹשִׁים','אַרְבָּעִים','חֲמִשִּׁים','שִׁשִּׁים','שִׁבְעִים','שְׁמוֹנִים','תִּשְׁעִים'];
+function numName(n){if(n===100)return 'מֵאָה';if(n<10)return NUMF[n];if(n<20)return TEEN[n-10];const t=Math.floor(n/10),u=n%10;return u?TENS[t]+' '+(/^שְׁ/.test(NUMF[u])?'וּ'+NUMF[u]:'וְ'+NUMF[u].replace(/^([בגדכפת][\u0591-\u05BB]*)\u05BC/,'$1')):TENS[t];}
+const numItems=(a,b)=>Array.from({length:b-a+1},(_,i)=>{const n=a+i;return{name:numName(n),show:`<span class="dig${n>=100?' d3':''}">${n}</span>`,num:n};});
+LEVELS.splice(LEVELS.findIndex(l=>l.id==='t9')+1,0,
+ {id:'t10',w:1,emo:'🔟',title:'מִסְפָּרִים עַד 20',desc:'סופרים ומכירים מספרים עד 20',type:'tap',pts:2,n:6,items:numItems(1,20)},
+ {id:'t11',w:1,emo:'🔢',title:'מִסְפָּרִים עַד 30',desc:'סופרים ומכירים מספרים עד 30',type:'tap',pts:2,n:6,items:numItems(1,30)},
+ {id:'t12',w:1,emo:'💯',title:'מִסְפָּרִים עַד 100',desc:'עשרות ומספרים עד מאה',type:'tap',pts:3,n:6,items:numItems(1,100)});
+LEVELS.splice(LEVELS.findIndex(l=>l.id==='a3')+1,0,
+ {id:'a0',w:2,emo:'🅰️',title:'כָּל הָאָלֶף־בֵּית',desc:'כל האותיות מ־א׳ עד ת׳ לפי הסדר',type:'tap',pts:2,n:8,opt:4,items:['a1','a2','a3'].flatMap(id=>LEVELS.find(l=>l.id===id).items)});
+
 const WORLDS={1:{name:'עולם הקטנטנים (גיל 3–4)',emo:'🧸'},2:{name:'עולם האותיות (גיל 4–5)',emo:'🔤'},3:{name:'עולם הניקוד (גיל 5–6)',emo:'🎵'},4:{name:'עולם השטף (גיל 7–9)',emo:'📖'}};
 const TYPE={tap:{size:40,sent:false},syll:{size:100,sent:false},word:{size:62,sent:false},phrase:{size:44,sent:true},sentence:{size:34,sent:true},story:{size:30,sent:true}};
 const EMOJIS=['🦁','🐯','🐼','🦊','🐰','🐻','🦄','🐸','🐵','🐱','🐶','🚀','⭐','🌈','⚽','👑'];
@@ -259,13 +275,13 @@ const QK_WORDS={'חָכְמָה':'חוֹכְמָה','תָּכְנִית':'תּו
 const GEN_W={'כמוך':['כָּמוֹךָ','כָּמוֹךְ'],'שלך':['שֶׁלְּךָ','שֶׁלָּךְ'],'לך':['לְךָ','לָךְ'],'אותך':['אוֹתְךָ','אוֹתָךְ'],'בך':['בְּךָ','בָּךְ'],'ממך':['מִמְּךָ','מִמֵּךְ'],'צדקת':['צָדַקְתָּ','צָדַקְתְּ'],'קראת':['קָרָאתָ','קָרָאתְ'],'הצלחת':['הִצְלַחְתָּ','הִצְלַחְתְּ'],'ידעת':['יָדַעְתָּ','יָדַעְתְּ'],'אמרת':['אָמַרְתָּ','אָמַרְתְּ'],'מצאת':['מָצָאתָ','מָצָאתְ'],'ענית':['עָנִיתָ','עָנִית'],'סיימת':['סִיַּמְתָּ','סִיַּמְתְּ'],'עשית':['עָשִׂיתָ','עָשִׂית'],'זכית':['זָכִיתָ','זָכִית'],'עלית':['עָלִיתָ','עָלִית'],'הגעת':['הִגַּעְתָּ','הִגַּעְתְּ'],'ניצחת':['נִצַּחְתָּ','נִצַּחְתְּ'],'שיחקת':['שִׂחַקְתָּ','שִׂחַקְתְּ']};
 function ttsGender(t){const f=isF(curKid?kidById(curKid):null)?1:0;return String(t).replace(/[\u05D0-\u05EA]+/g,(w,off,str)=>{const prev=str[off-1],next=str[off+w.length];if((prev&&/[\u05B0-\u05C7]/.test(prev))||(next&&/[\u05B0-\u05C7]/.test(next)))return w;return GEN_W[w]?GEN_W[w][f]:w;});}
 function ttsFix(t){t=String(t).replace(/ׇ/g,'ֹ').replace(/ֳ/g,'ֹ').replace(KOL_RE,'כ$1$2ֹל');for(const k in QK_WORDS)t=t.split(k).join(QK_WORDS[k]);return t;}
-function whatPre(L){if(L.id==='t1')return 'הַצֶּבַע הַ';if(L.id==='t8')return 'הַמִּסְפָּר ';if(L.w===2)return 'הָאוֹת ';return 'הַ';}
+function whatPre(L){if(L.id==='t1')return 'הַצֶּבַע הַ';if(['t8','t10','t11','t12'].includes(L.id))return 'הַמִּסְפָּר ';if(L.w===2)return 'הָאוֹת ';return 'הַ';}
 const WCOL=['#ff6b6b','#ffa41b','#ffd93d','#6bcb77','#4d96ff','#9b5de5','#f15bb5','#00bbf9'];
 
 let S=load();
-function defState(){return{ver:2,pin:'1234',settings:{goalType:'points',goalTarget:60,threshold:85,sessionsToPass:3,length:1,verify:'auto',paceMin:40,paceMax:120,sound:true,voice:true,engine2:'default',autoListen:true,answerSec:6,qM:null,qF:null,markMode:'follow',guideWpm:0,prizes:['🍫 שוקולד','🍭 סוכריה','📺 10 דקות מסך','🎁 הפתעה','⭐ 10 נקודות בונוס','🛝 יציאה לגינה','🍦 גלידה','🎲 משחק עם אבא']},kids:[],books:[]};}
+function defState(){return{ver:3,pin:'1234',settings:{goalType:'points',goalTarget:60,threshold:85,sessionsToPass:3,length:1,verify:'auto',paceMin:40,paceMax:120,sound:true,voice:true,engine2:'default',autoListen:true,answerSec:6,qM:null,qF:null,markMode:'follow',guideWpm:0,prizes:['🍫 שוקולד','🍭 סוכריה','📺 10 דקות מסך','🎁 הפתעה','⭐ 10 נקודות בונוס','🛝 יציאה לגינה','🍦 גלידה','🎲 משחק עם אבא']},kids:[],books:[]};}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.settings){const d=defState();s.settings=Object.assign(d.settings,s.settings);s.books=s.books||[];if(s.settings.qF)s.settings.qF=s.settings.qF.map(x=>x.replace('תראי לי','תִּרְאִי לי'));if(s.settings.qM)s.settings.qM=s.settings.qM.map(x=>x.replace('תראה לי','תַּרְאֶה לי'));
- if(!s.ver){(s.kids||[]).forEach(k=>k.level=(k.level||0)+EARLY.length);s.ver=2;}return s;}}catch(e){}return defState();}
+ if(!s.ver){(s.kids||[]).forEach(k=>k.level=(k.level||0)+EARLY.length);s.ver=2;}if(s.ver<3){(s.kids||[]).forEach(k=>{const id=OLD_IDS[k.level||0];k.level=id?LEVELS.findIndex(l=>l.id===id):LEVELS.length;});s.ver=3;}return s;}}catch(e){}return defState();}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('⚠️ הזיכרון מלא – נסו תמונה קטנה יותר או מחקו ספר');}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -698,6 +714,23 @@ async function chHear(from,to,sec,tok){const units=CH.units.slice(from,to);const
 async function chainRun(){if(!CH)return;const tok=CH.tok;const k=chKid();const L=CH.L;const ok=()=>CH&&CH.tok===tok&&view==='chain';
  const say=async(t,cheer)=>{if(!ok())throw 'x';await playItem(t,cheer);if(!ok())throw 'x';};
  const verb=L.w===1?G('לְהַגִּיד','לְהַגִּיד'):'לִקְרוֹא';
+  const challenge=async(FR,e,full)=>{
+    const A=CH.units[FR],B=CH.units[e-1];const rangeShow=full?(L.id==='a0'?'את כל האלף־בית':'את הכול מההתחלה'):A.ch?`מהאות ${plain(A.name)} עד ${plain(B.name)}`:L.type==='tap'?`מ${plain(A.name)} עד ${plain(B.name)}`:(CH.units[0].word?(FR?'את כל החלק הזה':(L.type==='story'?'את כל הסיפור מההתחלה':'את כל המשפט מההתחלה')):'את כל מה שלמדנו');
+    const rangeSay=full?(L.id==='a0'?'אֶת כָּל הָאָלֶף־בֵּית':'אֶת הַכֹּל מֵהַהַתְחָלָה'):A.ch?`מֵהָאוֹת ${sayName(A.name)} עַד ${sayName(B.name)}`:L.type==='tap'?`מֵ${sayName(A.name)} עַד ${sayName(B.name)}`:(CH.units[0].word?(FR?'אֶת כָּל הַחֵלֶק הַזֶּה':(L.type==='story'?'אֶת כָּל הַסִּפּוּר מֵהַהַתְחָלָה':'אֶת כָּל הַמִּשְׁפָּט מֵהַהַתְחָלָה')):'אֶת כָּל מָה שֶׁלָּמַדְנוּ');
+    for(let i=FR;i<e;i++)CH.st[i]='';CH.cur=-1;chDraw();
+    chMsg(`🤔 ${esc(k.name)}, רוצה לנסות ${L.w===1?'להגיד':'לקרוא'} לבד ${esc(rangeShow)}?`);
+    await say(`${k.name}, ${G('רוֹצֶה','רוֹצָה')} לְנַסּוֹת ${verb} לְבַד ${rangeSay}?`,true);
+    const bp=new Promise(r=>{CH.btn=r;});chBtns([['✋ כן!','yes','ok'],['⏭ לא, הלאה','no']]);
+    let first=null;const lp=chainListen({sec:6,short:true,hints:['כן','לא','רוצה'].concat([sayName(A.name)]),onAlts:Aa=>{const y=chYesNo(Aa);if(y)return true;if(chScore([A],Aa)[0]){first=true;return true;}return false;}});
+    const r=await Promise.race([lp.then(x=>({l:x})),bp.then(v=>({b:v}))]);if(CH)CH.btn=null;chBtns([]);if(!ok())throw 'x';
+    let ans=r.b||(r.l?(first?'yes':chYesNo(r.l.segs)):'')||'no';
+    if(ans==='yes'){CH.solo++;chMsg('🚀 '+G('יופי! תתחיל','יופי! תתחילי'));await say(G('יוֹפִי! תַּתְחִיל','יוֹפִי! תַּתְחִילִי'),true);
+     const g=await chHear(FR,e,Math.max(8,(e-FR)*1.8+4),tok);const n=g.filter(Boolean).length,acc=n/g.length;
+     if(acc>=.8){CH.soloOk++;const bon=n*L.pts*2;k.points=(k.points||0)+bon;k.goalPts=(k.goalPts||0)+bon;CH.earned+=bon;save();plusPts(bon);SND.big();confetti(120,['⭐','🏆','🎉']);
+      const ph=fill(rnd(kidPraise(k)),k);chMsg(`🏆 ${esc(ph)} <small>(+${bon} בונוס)</small>`);await cheerSay([ph]);}
+     else{SND.fail();const en=fill(rnd(kidEnc(k)),k);chMsg('💪 '+esc(en)+' – '+G('ממשיכים!','ממשיכים!'));await cheerSay([en]);}}
+    else{chMsg('👍 בסדר, ממשיכים!');await say('בְּסֵדֶר, מַמְשִׁיכִים!',true);}
+    for(let i=FR;i<e;i++)CH.st[i]=CH.best[i]?'ok':'bad';chDraw();};
  try{await chSleep(500);
   chMsg(`👋 ${esc(k.name)}, ${G('הקשב וחזור אחריי','הקשיבי וחזרי אחריי')}!`);await say(`${k.name}, ${G('תַּקְשִׁיב וְתַחֲזֹר אַחֲרַי','תַּקְשִׁיבִי וְתַחְזְרִי אַחֲרַי')}!`,true);
   for(let s=0;s<CH.units.length;s+=CH.size){const e=Math.min(CH.units.length,s+CH.size);
@@ -718,24 +751,9 @@ async function chainRun(){if(!CH)return;const tok=CH.tok;const k=chKid();const L
    if(pts){k.points=(k.points||0)+pts;k.goalPts=(k.goalPts||0)+pts;CH.earned+=pts;save();plusPts(pts);}
    if(got.every(Boolean)){SND.ok();confetti(40);const ph=fill(rnd(kidPraise(k)),k);chMsg('🎉 '+esc(ph));await cheerSay([ph]);}
    /* 3. אתגר: לנסות לבד מההתחלה */
-   if(e-CH.blk>CH.size){
-    const A=CH.units[CH.blk],B=CH.units[e-1];const rangeShow=L.type==='tap'?`מ${plain(A.name)} עד ${plain(B.name)}`:(CH.units[0].word?(CH.blk?'את כל החלק הזה':(L.type==='story'?'את כל הסיפור מההתחלה':'את כל המשפט מההתחלה')):'את כל מה שלמדנו');
-    const rangeSay=L.type==='tap'?`מֵ${sayName(A.name)} עַד ${sayName(B.name)}`:(CH.units[0].word?(CH.blk?'אֶת כָּל הַחֵלֶק הַזֶּה':(L.type==='story'?'אֶת כָּל הַסִּפּוּר מֵהַהַתְחָלָה':'אֶת כָּל הַמִּשְׁפָּט מֵהַהַתְחָלָה')):'אֶת כָּל מָה שֶׁלָּמַדְנוּ');
-    for(let i=CH.blk;i<e;i++)CH.st[i]='';CH.cur=-1;chDraw();
-    chMsg(`🤔 ${esc(k.name)}, רוצה לנסות ${L.w===1?'להגיד':'לקרוא'} לבד ${esc(rangeShow)}?`);
-    await say(`${k.name}, ${G('רוֹצֶה','רוֹצָה')} לְנַסּוֹת ${verb} לְבַד ${rangeSay}?`,true);
-    const bp=new Promise(r=>{CH.btn=r;});chBtns([['✋ כן!','yes','ok'],['⏭ לא, הלאה','no']]);
-    let first=null;const lp=chainListen({sec:6,short:true,hints:['כן','לא','רוצה'].concat([sayName(A.name)]),onAlts:Aa=>{const y=chYesNo(Aa);if(y)return true;if(chScore([A],Aa)[0]){first=true;return true;}return false;}});
-    const r=await Promise.race([lp.then(x=>({l:x})),bp.then(v=>({b:v}))]);if(CH)CH.btn=null;chBtns([]);if(!ok())throw 'x';
-    let ans=r.b||(r.l?(first?'yes':chYesNo(r.l.segs)):'')||'no';
-    if(ans==='yes'){CH.solo++;chMsg('🚀 '+G('יופי! תתחיל','יופי! תתחילי'));await say(G('יוֹפִי! תַּתְחִיל','יוֹפִי! תַּתְחִילִי'),true);
-     const g=await chHear(CH.blk,e,Math.max(8,(e-CH.blk)*1.8+4),tok);const n=g.filter(Boolean).length,acc=n/g.length;
-     if(acc>=.8){CH.soloOk++;const bon=n*L.pts*2;k.points=(k.points||0)+bon;k.goalPts=(k.goalPts||0)+bon;CH.earned+=bon;save();plusPts(bon);SND.big();confetti(120,['⭐','🏆','🎉']);
-      const ph=fill(rnd(kidPraise(k)),k);chMsg(`🏆 ${esc(ph)} <small>(+${bon} בונוס)</small>`);await cheerSay([ph]);}
-     else{SND.fail();const en=fill(rnd(kidEnc(k)),k);chMsg('💪 '+esc(en)+' – '+G('ממשיכים!','ממשיכים!'));await cheerSay([en]);}}
-    else{chMsg('👍 בסדר, ממשיכים!');await say('בְּסֵדֶר, מַמְשִׁיכִים!',true);}
-    for(let i=CH.blk;i<e;i++)CH.st[i]=CH.best[i]?'ok':'bad';chDraw();}
+   if(e-CH.blk>CH.size)await challenge(CH.blk,e,false);
    await chSleep(400);}
+  if(CH.blk>0&&CH.units.length<=30){const sb=CH.blk;CH.blk=0;chDraw();await challenge(0,CH.units.length,true);CH.blk=sb;}
   chainEnd();}
  catch(err){if(err!=='x')console.error(err);}}
 function chainEnd(){if(!CH)return;const k=chKid();const sec=Math.round((Date.now()-CH.start)/1000);k.goalSec=(k.goalSec||0)+sec;k.totalSec=(k.totalSec||0)+sec;
